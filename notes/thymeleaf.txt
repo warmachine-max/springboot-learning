@@ -1,0 +1,96 @@
+Spring Boot + Thymeleaf Summary
+1️⃣ Controllers
+
+@RestController
+
+Returns raw data (JSON, plain text).
+
+Example:
+
+@RestController
+public class HelloController {
+    @GetMapping("/hello")
+    public String hello() {
+        return "Hello World"; // returns plain text
+    }
+}
+
+
+@Controller
+
+Returns view templates (like Thymeleaf HTML).
+
+Example:
+
+@Controller
+public class HelloController {
+    @GetMapping("/hello")
+    public String hello() {
+        return "tests"; // maps to tests.html in templates/
+    }
+}
+
+
+Key Concept: return "templateName" → Spring Boot looks for templateName.html in src/main/resources/templates.
+
+2️⃣ Thymeleaf Templates
+
+Basic HTML can be rendered directly:
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head><title>Test</title></head>
+  <body>
+    <h1>Hello from Spring Boot</h1>
+  </body>
+</html>
+
+
+xmlns:th="http://www.thymeleaf.org"
+
+Enables Thymeleaf features (dynamic content, loops, conditions).
+
+Not required for static HTML.
+
+Dynamic variable example:
+
+Controller:
+
+@GetMapping("/greet")
+public String greet(Model model){
+    model.addAttribute("name", "Rahul");
+    return "greet"; // greet.html
+}
+
+
+HTML:
+
+<h1 th:text="'Hello, ' + ${name} + '!'">Hello!</h1>
+
+
+Browser shows: Hello, Rahul!
+
+3️⃣ Project Structure
+src
+ └─ main
+     ├─ java/com/example/backend/HelloController.java
+     └─ resources/templates/tests.html
+
+
+Templates go in resources/templates/
+
+Controller maps URL → template
+
+4️⃣ Maven Setup
+
+Add Thymeleaf dependency:
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-thymeleaf</artifactId>
+</dependency>
+
+
+Run project:
+
+mvn spring-boot:run
